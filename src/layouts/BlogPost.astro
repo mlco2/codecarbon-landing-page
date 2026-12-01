@@ -6,14 +6,37 @@ import BlogTags from "../components/BlogTags.astro";
 import PageContainer from "../components/PageContainer.astro";
 import Layout from "./Layout.astro";
 import Prose from "../components/Prose.astro";
+import { SITE_ORG } from "../consts";
 
 type Props = CollectionEntry<"blog">["data"];
 
-const { title, description, pubDate, updatedDate, heroImage, tags } =
+const { title, description, pubDate, updatedDate, heroImage, ogImage, tags } =
   Astro.props;
+const shareImage = ogImage ?? heroImage;
+const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  headline: title,
+  description,
+  datePublished: pubDate.toISOString(),
+  ...(updatedDate && { dateModified: updatedDate.toISOString() }),
+  ...(shareImage && { image: new URL(shareImage.src, Astro.site).href }),
+  url: canonicalURL.href,
+  mainEntityOfPage: canonicalURL.href,
+  publisher: SITE_ORG,
+};
 ---
 
-<Layout title={title} description={description} image={heroImage}>
+<Layout
+  title={title}
+  description={description}
+  image={shareImage}
+  type="article"
+  publishedTime={pubDate}
+  modifiedTime={updatedDate}
+>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   <PageContainer class="py-6 md:py-10">
     <article>
       <div class="w-full">

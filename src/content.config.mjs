@@ -14,6 +14,8 @@ const blog = defineCollection({
       pubDate: z.coerce.date(),
       updatedDate: z.coerce.date().optional(),
       heroImage: image().optional(),
+      // Social share card; falls back to heroImage
+      ogImage: image().optional(),
       tags: z.array(z.enum(["codecarbon", "ecologits"])).default([]),
     }),
 });
