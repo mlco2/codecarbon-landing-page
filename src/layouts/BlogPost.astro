@@ -10,8 +10,9 @@ import { SITE_ORG } from "../consts";
 
 type Props = CollectionEntry<"blog">["data"];
 
-const { title, description, pubDate, updatedDate, heroImage, tags } =
+const { title, description, pubDate, updatedDate, heroImage, ogImage, tags } =
   Astro.props;
+const shareImage = ogImage ?? heroImage;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 const jsonLd = {
   "@context": "https://schema.org",
@@ -20,7 +21,7 @@ const jsonLd = {
   description,
   datePublished: pubDate.toISOString(),
   ...(updatedDate && { dateModified: updatedDate.toISOString() }),
-  ...(heroImage && { image: new URL(heroImage.src, Astro.site).href }),
+  ...(shareImage && { image: new URL(shareImage.src, Astro.site).href }),
   url: canonicalURL.href,
   mainEntityOfPage: canonicalURL.href,
   publisher: SITE_ORG,
@@ -30,7 +31,7 @@ const jsonLd = {
 <Layout
   title={title}
   description={description}
-  image={heroImage}
+  image={shareImage}
   type="article"
   publishedTime={pubDate}
   modifiedTime={updatedDate}
