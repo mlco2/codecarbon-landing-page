@@ -1,6 +1,6 @@
 ---
 title: "CodeCarbon desktop app: your CO₂ footprint in the menu bar"
-description: "The CodeCarbon desktop app lets you track your computer's energy use and CO2 emissions from the tray on macOS, Windows and Linux, with no code or terminal."
+description: "The CodeCarbon desktop app lets you track your computer's energy use and CO₂ emissions from the tray on macOS, Windows and Linux, with no code or terminal."
 pubDate: "Dec 15 2026"
 heroImage: "../../assets/images/202612-codecarbon-gui-dashboard.png"
 tags: ["codecarbon"]
@@ -13,7 +13,7 @@ You click the CodeCarbon icon in your menu bar, start a measurement, and watch t
 
 The [CodeCarbon desktop app](https://github.com/mlco2/codecarbon-gui) is a free, open-source tray and menu-bar app for macOS, Windows and Linux that lets you track your computer's energy use and CO₂ emissions with one click. It uses [CodeCarbon](https://github.com/mlco2/codecarbon), our open source Python package that estimates the energy use and carbon emissions of a computer. You do not need a terminal or Python to use it.
 
-_Part 2 of 3 in our series on measuring AI coding agents._
+_Part 2 of 3 in our launch series._
 
 <video controls preload="none" playsinline poster="/videos/desktop-app-launch-poster.jpg" style="width:100%;border-radius:0.5rem" aria-label="23-second launch video for the CodeCarbon desktop app, with captions">
   <source src="/videos/desktop-app-launch.mp4" type="video/mp4" />
