@@ -14,7 +14,7 @@ In short: the harness footprint pilot is a draft study that measured the GPU ene
 
 This post walks through the setup, the caveats, what the pilot found, and what it means for energy estimates of self-hosted agents.
 
-_Part 3 of 3 in our series on measuring AI coding agents._
+_Part 3 of 3 in our launch series._
 
 ## Why GPU energy per coding-agent task matters
 
@@ -26,7 +26,7 @@ A coding agent is an AI model that works on a codebase on its own: it reads file
 
 Joel Niklaus at Hugging Face runs the [Hugging Face Harness Leaderboard](https://huggingface.co/spaces/joelniklaus/harness-leaderboard). It ranks coding-agent harnesses, such as Claude Code, Codex, Pi and OpenCode, by how many tasks they resolve on open models.
 
-Its benchmarks are Terminal-Bench 2.1 and DeepSWE, run through Harbor. Terminal-Bench is a set of tasks an agent must complete in a terminal. The leaderboard reports token usage and time per trial. It does not report energy or CO2.
+Its benchmarks are Terminal-Bench 2.1 and DeepSWE, run through Harbor. Terminal-Bench is a set of tasks an agent must complete in a terminal. The leaderboard reports token usage and time per trial. It does not report energy or CO₂.
 
 So the leaderboard tells you which harness solves the most tasks, but not what one task costs in energy when you host the model yourself. A [harness footprint study](https://claude.ai/artifact/WEzjbUSNkWDtcZY7nvx284) set out to measure that, and this post summarizes its first block.
 
@@ -101,7 +101,7 @@ This is a GPU-only measurement. Host CPU, memory and network are left out.
 
 ### Carbon is modelled only
 
-Here, at Norway's grid mix (28.1 g/kWh), the modelled carbon comes to 0.03 to 0.07 g CO2e per task on gpt-oss and 0.14 to 0.49 g on Qwen.
+Here, at Norway's grid mix (28.1 g/kWh), the modelled carbon comes to 0.03 to 0.07 g CO₂e per task on gpt-oss and 0.14 to 0.49 g on Qwen.
 
 These numbers come from a grid factor, not from a measurement. Also, no PUE is applied and embodied emissions are not counted.
 
@@ -158,4 +158,4 @@ We set out to learn what one coding-agent task costs the GPU when you host the m
 ## Read next
 
 - Part 1: [measure the energy bill of your AI coding agent with afoot](/blog/agentic-footprint-coding-agent-energy/)
-- Part 2: [CodeCarbon desktop app: your CO2 footprint in the menu bar](/blog/codecarbon-desktop-app/)
+- Part 2: [CodeCarbon desktop app: your CO₂ footprint in the menu bar](/blog/codecarbon-desktop-app/)
