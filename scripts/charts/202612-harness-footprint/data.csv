@@ -1,0 +1,17 @@
+model,harness,metric,value,unit,source_snippet
+qwen3.8-27b,pi,gpu_wh_per_attempted_task,7.550145277777777,Wh,HF_DATA harness: qwen3.8-27b pi wh
+qwen3.8-27b,pi,resolved,5,of 5 tasks,HF_DATA harness: qwen3.8-27b pi ok
+qwen3.8-27b,opencode,gpu_wh_per_attempted_task,10.789820444444445,Wh,HF_DATA harness: qwen3.8-27b opencode wh
+qwen3.8-27b,opencode,resolved,5,of 5 tasks,HF_DATA harness: qwen3.8-27b opencode ok
+qwen3.8-27b,codex,gpu_wh_per_attempted_task,5.155096833333333,Wh,HF_DATA harness: qwen3.8-27b codex wh
+qwen3.8-27b,codex,resolved,5,of 5 tasks,HF_DATA harness: qwen3.8-27b codex ok
+qwen3.8-27b,claude-code,gpu_wh_per_attempted_task,17.386794055555555,Wh,HF_DATA harness: qwen3.8-27b claude-code wh
+qwen3.8-27b,claude-code,resolved,4,of 5 tasks,HF_DATA harness: qwen3.8-27b claude-code ok
+gpt-oss-120b,pi,gpu_wh_per_attempted_task,2.4146154444444443,Wh,HF_DATA harness: gpt-oss-120b pi wh
+gpt-oss-120b,pi,resolved,4,of 5 tasks,HF_DATA harness: gpt-oss-120b pi ok
+gpt-oss-120b,opencode,gpu_wh_per_attempted_task,1.0152256666666668,Wh,HF_DATA harness: gpt-oss-120b opencode wh
+gpt-oss-120b,opencode,resolved,4,of 5 tasks,HF_DATA harness: gpt-oss-120b opencode ok
+gpt-oss-120b,codex,gpu_wh_per_attempted_task,1.4048107222222224,Wh,HF_DATA harness: gpt-oss-120b codex wh
+gpt-oss-120b,codex,resolved,4,of 5 tasks,HF_DATA harness: gpt-oss-120b codex ok
+gpt-oss-120b,claude-code,gpu_wh_per_attempted_task,0.9230143333333334,Wh,HF_DATA harness: gpt-oss-120b claude-code wh
+gpt-oss-120b,claude-code,resolved,4,of 5 tasks,HF_DATA harness: gpt-oss-120b claude-code ok
