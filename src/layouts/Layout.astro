@@ -6,7 +6,8 @@ import Navigation from "../components/Navigation.astro";
 import { SITE_TITLE, SITE_DESCRIPTION } from "../consts";
 import "../styles/global.css";
 
-let { title, description, image } = Astro.props;
+let { title, description, image, type, publishedTime, modifiedTime } =
+  Astro.props;
 if (!title) {
   title = SITE_TITLE;
 }
@@ -18,7 +19,15 @@ if (!description) {
 <!doctype html>
 <html lang="en">
   <head>
-    <BaseHead title={title} description={description} image={image} />
+    <BaseHead
+      title={title}
+      description={description}
+      image={image}
+      type={type}
+      publishedTime={publishedTime}
+      modifiedTime={modifiedTime}
+    />
+    <slot name="head" />
     <Matomo />
   </head>
   <body class="bg-black text-lime-300 font-plex scroll-smooth">

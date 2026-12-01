@@ -8,9 +8,22 @@ import RelatedTools from "../sections/RelatedTools.astro";
 import CallToAction from "../sections/CallToAction.astro";
 import Team from "../sections/Team.astro";
 import Sponsors from "../sections/Sponsors.astro";
+import { SITE_ORG, SITE_TITLE, SITE_DESCRIPTION } from "../consts";
+
+const jsonLd = [
+  { "@context": "https://schema.org", ...SITE_ORG },
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: SITE_TITLE,
+    url: SITE_ORG.url,
+    description: SITE_DESCRIPTION,
+  },
+];
 ---
 
 <Layout>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   <Welcome />
   <HowItWorks />
   <CodeExamples />

@@ -2,6 +2,12 @@ export const SITE_TITLE = "Code Carbon";
 export const SITE_DESCRIPTION =
   "Open tools to measure the environmental footprint of computing and AI — CodeCarbon for local compute, EcoLogits for GenAI APIs.";
 
+export const SITE_ORG = {
+  "@type": "Organization",
+  name: "CodeCarbon",
+  url: "https://codecarbon.io",
+};
+
 export const NGO_URL = "https://www.helloasso.com/associations/code-carbon";
 export const MLCO2_GITHUB_URL = "https://github.com/mlco2";
 
