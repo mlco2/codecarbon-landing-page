@@ -13,7 +13,7 @@ So we measured ourselves. On the afternoon we prepared this launch with Claude C
 
 [Agentic Footprint (`afoot`)](https://mlco2.github.io/agentic-footprint/) is a free, open-source command-line tool from [CodeCarbon](https://github.com/mlco2/codecarbon) that measures the energy your computer uses during each coding-agent session and estimates the energy and emissions of the remote model calls, for Claude Code, Codex, OpenCode and Pi. We are releasing it today, so you can measure the energy use and carbon footprint of AI coding agents session by session. A coding agent is an AI assistant that works in your project on its own.
 
-_Part 1 of 3 in our series on measuring AI coding agents._
+_Part 1 of 3 in our launch series._
 
 <video controls preload="none" playsinline poster="/videos/afoot-launch-poster.jpg" style="width:100%;border-radius:0.5rem" aria-label="26-second launch video for Agentic Footprint, with captions">
   <source src="/videos/afoot-launch.mp4" type="video/mp4" />
@@ -174,5 +174,5 @@ Since this is a beta, your reports make a big difference to us. Open an issue in
 
 ## Read next
 
-- Part 2: [CodeCarbon desktop app: your CO2 footprint in the menu bar](/blog/codecarbon-desktop-app/)
+- Part 2: [CodeCarbon desktop app: your CO₂ footprint in the menu bar](/blog/codecarbon-desktop-app/)
 - Part 3: how much GPU energy one coding-agent task uses, in a self-hosted pilot (coming soon)
