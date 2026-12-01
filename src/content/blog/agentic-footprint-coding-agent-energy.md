@@ -15,11 +15,11 @@ So we measured ourselves. On the afternoon we prepared this launch with Claude C
 
 _Part 1 of 3 in our series on measuring AI coding agents._
 
-<video controls preload="none" playsinline poster="/videos/codecarbon-launch-poster.jpg" style="width:100%;border-radius:0.5rem" aria-label="38-second launch video for Agentic Footprint and the CodeCarbon desktop app, with captions">
-  <source src="/videos/codecarbon-launch.mp4" type="video/mp4" />
+<video controls preload="none" playsinline poster="/videos/afoot-launch-poster.jpg" style="width:100%;border-radius:0.5rem" aria-label="26-second launch video for Agentic Footprint, with captions">
+  <source src="/videos/afoot-launch.mp4" type="video/mp4" />
 </video>
 
-_Our 38-second launch video, with captions. Music generated with Stable Audio 2.5 by Stability AI._
+_Our 26-second launch video, with captions. Music generated with Stable Audio 2.5 by Stability AI._
 
 Here is what you get:
 
