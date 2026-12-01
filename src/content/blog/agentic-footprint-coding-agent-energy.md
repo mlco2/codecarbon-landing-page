@@ -1,27 +1,36 @@
 ---
-title: "Agentic Footprint: measure the energy of AI coding agents"
+title: "Your AI coding agent has an energy bill. See it with afoot"
 description: "Agentic Footprint (afoot) is a free, open-source tool to measure the energy use and carbon footprint of AI coding agents like Claude Code and Codex."
 pubDate: "Dec 08 2026"
 tags: ["codecarbon", "ecologits"]
 heroImage: "../../assets/images/202612-agentic-footprint-flow.png"
+ogImage: "../../assets/images/202612-agentic-footprint-card.png"
 ---
 
-You ask a coding agent to fix a failing test. In one session it reads files, runs the tests, calls a model hundreds of times and runs shell commands along the way. When it is done, you see the diff. You do not see the energy behind it: some of it used on your own computer, the rest on the model provider's servers. Most tools show you neither number.
+We use coding agents every day and had no idea what one session costs in energy. You ask a coding agent to fix a failing test. In one session it reads files, runs the tests, calls a model hundreds of times and runs shell commands along the way. When it is done, you see the diff. You do not see the energy behind it: some of it used on your own computer, the rest on the model provider's servers. Most tools show you neither number, so we built one that does.
 
-Agentic Footprint (`afoot`) is a free, open-source command-line tool from CodeCarbon that measures the energy your computer uses during each coding-agent session and estimates the energy and emissions of the remote model calls, for Claude Code, Codex, OpenCode and Pi. We are releasing it today, so you can measure the energy use and carbon footprint of AI coding agents session by session. A coding agent is an AI assistant that works in your project on its own.
+[Agentic Footprint (`afoot`)](https://mlco2.github.io/agentic-footprint/) is a free, open-source command-line tool from [CodeCarbon](https://github.com/mlco2/codecarbon) that measures the energy your computer uses during each coding-agent session and estimates the energy and emissions of the remote model calls, for Claude Code, Codex, OpenCode and Pi. We are releasing it today, so you can measure the energy use and carbon footprint of AI coding agents session by session. A coding agent is an AI assistant that works in your project on its own.
+
+_Part 1 of 3 in our series on measuring AI coding agents._
 
 Here is what you get:
 
 - **Local energy, measured:** a CodeCarbon sampler measures the energy your computer uses and attributes it to the agent's processes.
-- **Remote impact, estimated:** EcoLogits turns the tokens of each model call into a range of energy and emission estimates.
+- **Remote impact, estimated:** [EcoLogits](https://ecologits.ai/latest/) turns the tokens of each model call into a range of energy and emission estimates.
 - **A breakdown by step:** tool calls and shell commands are recorded, so you can see energy by session, by task and by tool.
 - **Data that stays with you:** everything is kept in a local store on your machine.
 
 It is beta software, so interfaces, schemas and results may change between releases. In this post you will learn what `afoot` measures, how to try it in a few commands, and where its numbers stop.
 
+> **Try it**
+>
+> 1. Install [uv](https://docs.astral.sh/uv/getting-started/installation/), then run the `afoot` installer from the latest release, as the [Agentic Footprint install guide](https://mlco2.github.io/agentic-footprint/get-started/installation/) shows.
+> 2. Run `afoot setup` to start the receiver and configure the agents you have.
+> 3. Work with your agent as usual, then run `afoot report` to see your per-session results.
+
 ## What afoot measures in a coding-agent session
 
-`afoot` builds on two open source projects. [CodeCarbon](https://github.com/mlco2/codecarbon) measures the electricity your computer uses. [EcoLogits](https://ecologits.ai/latest/) estimates the energy and emissions of a call to a hosted AI model.
+`afoot` builds on two open source projects. CodeCarbon measures the electricity your computer uses, as the [CodeCarbon documentation](https://docs.codecarbon.io/) explains. EcoLogits estimates the energy and emissions of a call to a hosted AI model.
 
 ### Local energy on your machine
 
@@ -154,3 +163,8 @@ EcoLogits models a server that `afoot` cannot see, so each remote figure has a m
 Next time an agent fixes a test for you, you can see what that session used on your machine, plus an estimated range for the server. The code is MIT licensed. Read the [Agentic Footprint documentation](https://mlco2.github.io/agentic-footprint/) and find the [afoot source code](https://github.com/mlco2/agentic-footprint) on GitHub.
 
 Since this is a beta, your reports make a big difference to us. Open an issue in the [afoot issue tracker](https://github.com/mlco2/agentic-footprint/issues) and tell us what you ran and what you saw.
+
+## Read next
+
+- Part 2: [CodeCarbon desktop app: your CO2 footprint in the menu bar](/blog/codecarbon-desktop-app/)
+- Part 3: how much GPU energy one coding-agent task uses, in a self-hosted pilot (coming soon)
