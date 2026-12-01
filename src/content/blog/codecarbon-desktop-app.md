@@ -15,6 +15,12 @@ The [CodeCarbon desktop app](https://github.com/mlco2/codecarbon-gui) is a free,
 
 _Part 2 of 3 in our series on measuring AI coding agents._
 
+<video controls preload="none" playsinline poster="/videos/desktop-app-launch-poster.jpg" style="width:100%;border-radius:0.5rem" aria-label="23-second launch video for the CodeCarbon desktop app, with captions">
+  <source src="/videos/desktop-app-launch.mp4" type="video/mp4" />
+</video>
+
+_Our 23-second launch video, with captions. Music generated with Stable Audio 2.5 by Stability AI._
+
 Here is what you get:
 
 - **One-click measurement:** you start and stop a measurement from the tray icon.
