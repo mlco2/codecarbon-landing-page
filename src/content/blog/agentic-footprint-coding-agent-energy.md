@@ -9,14 +9,22 @@ ogImage: "../../assets/images/202612-agentic-footprint-card.png"
 
 We use coding agents every day and had no idea what one session costs in energy. You ask a coding agent to fix a failing test. In one session it reads files, runs the tests, calls a model hundreds of times and runs shell commands along the way. When it is done, you see the diff. You do not see the energy behind it: some of it used on your own computer, the rest on the model provider's servers. Most tools show you neither number, so we built one that does.
 
+So we measured ourselves. On the afternoon we prepared this launch with Claude Code, `afoot` counted 1,579 model calls across our sessions. [EcoLogits](https://ecologits.ai/latest/) puts their remote energy at 2.3 to 4.4 kWh, or 0.9 to 1.7 kg of CO₂e. That is about the CO₂ of driving 5 to 10 km in an average car, using the [UK government's conversion factor](https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2023) of 0.17 kg CO₂e per km that the CodeCarbon desktop app also uses. These are estimates for the remote model calls only, which is why they come as a range.
+
 [Agentic Footprint (`afoot`)](https://mlco2.github.io/agentic-footprint/) is a free, open-source command-line tool from [CodeCarbon](https://github.com/mlco2/codecarbon) that measures the energy your computer uses during each coding-agent session and estimates the energy and emissions of the remote model calls, for Claude Code, Codex, OpenCode and Pi. We are releasing it today, so you can measure the energy use and carbon footprint of AI coding agents session by session. A coding agent is an AI assistant that works in your project on its own.
 
 _Part 1 of 3 in our series on measuring AI coding agents._
 
+<video controls preload="none" playsinline poster="/videos/codecarbon-launch-poster.jpg" style="width:100%;border-radius:0.5rem" aria-label="38-second launch video for Agentic Footprint and the CodeCarbon desktop app, with captions">
+  <source src="/videos/codecarbon-launch.mp4" type="video/mp4" />
+</video>
+
+_Our 38-second launch video, with captions. Music generated with Stable Audio 2.5 by Stability AI._
+
 Here is what you get:
 
 - **Local energy, measured:** a CodeCarbon sampler measures the energy your computer uses and attributes it to the agent's processes.
-- **Remote impact, estimated:** [EcoLogits](https://ecologits.ai/latest/) turns the tokens of each model call into a range of energy and emission estimates.
+- **Remote impact, estimated:** EcoLogits turns the tokens of each model call into a range of energy and emission estimates.
 - **A breakdown by step:** tool calls and shell commands are recorded, so you can see energy by session, by task and by tool.
 - **Data that stays with you:** everything is kept in a local store on your machine.
 
