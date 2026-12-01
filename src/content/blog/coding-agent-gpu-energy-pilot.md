@@ -1,15 +1,20 @@
 ---
-title: "GPU energy per coding-agent task: a self-hosted pilot"
+title: "How much GPU energy does one coding-agent task use?"
 description: "Draft pilot: GPU energy per coding-agent task for four harnesses on two self-hosted open models, measured on one H100 and compared with EcoLogits."
 pubDate: "Jan 12 2027"
 tags: ["codecarbon", "ecologits"]
+ogImage: "../../assets/images/202612-harness-footprint-card.png"
 ---
 
 > **Draft.** The study behind this post is a draft that its author has not yet reviewed. Every number below comes from that draft and may change.
 
-In short: the harness footprint pilot is a draft study that measured the GPU energy per coding-agent task for four harnesses (the programs that run the agent) and two self-hosted open models on one H100 GPU, and compared it with EcoLogits and CodeCarbon. In this pilot, we measured the GPU energy of 40 coding-agent trials. The model set the scale: one attempted Terminal-Bench 2.1 task used 0.9 to 2.4 Wh of GPU energy on gpt-oss-120b, and 5.2 to 17.4 Wh on Qwen3.8-27B. On the same model, the harness changed energy by 2.6 to 3.3 times. EcoLogits, an estimator built for API traffic, came out 7.5 to 27 times below the measured energy for this small, self-hosted setup.
+What does one coding-agent task cost the GPU when you host the model yourself? We ran a small pilot to find out, and this post shares what it found so far.
+
+In short: the harness footprint pilot is a draft study that measured the GPU energy per coding-agent task for four harnesses (the programs that run the agent) and two self-hosted open models on one H100 GPU, and compared it with [EcoLogits](https://ecologits.ai/latest/) and [CodeCarbon](https://github.com/mlco2/codecarbon). In this pilot, we measured the GPU energy of 40 coding-agent trials. The model set the scale: one attempted Terminal-Bench 2.1 task used 0.9 to 2.4 Wh of GPU energy on gpt-oss-120b, and 5.2 to 17.4 Wh on Qwen3.8-27B. On the same model, the harness changed energy by 2.6 to 3.3 times. EcoLogits, an estimator built for API traffic, came out 7.5 to 27 times below the measured energy for this small, self-hosted setup.
 
 This post walks through the setup, the caveats, what the pilot found, and what it means for energy estimates of self-hosted agents.
+
+_Part 3 of 3 in our series on measuring AI coding agents._
 
 ## Why GPU energy per coding-agent task matters
 
@@ -104,7 +109,7 @@ These numbers come from a grid factor, not from a measurement. Also, no PUE is a
 
 ### EcoLogits estimates against measured GPU energy
 
-[EcoLogits](https://ecologits.ai/latest/) is an open source tool that estimates the energy and emissions of calls to hosted AI models. In this pilot, EcoLogits came out 7.5 to 27 times below the measured GPU energy. The study gives three reasons:
+EcoLogits is an open source tool that estimates the energy and emissions of calls to hosted AI models. In this pilot, EcoLogits came out 7.5 to 27 times below the measured GPU energy. The study gives three reasons:
 
 1. Batching: EcoLogits assumes a well-batched provider, while this server ran five agents at once.
 2. Idle floor: EcoLogits has no term for the idle draw of a loaded GPU.
@@ -116,13 +121,13 @@ We are also adding missing open models to the EcoLogits registry (see the `mlco2
 
 ### CodeCarbon GPU energy against NVML
 
-[CodeCarbon](https://github.com/mlco2/codecarbon) is our open source tool that measures the energy a computer uses. In this pilot, its GPU figure matched the study's NVML integration within 1% on every window. We expected that, because both read the same counter.
+CodeCarbon is our open source tool that measures the energy a computer uses, as the [CodeCarbon documentation](https://docs.codecarbon.io/) explains. In this pilot, its GPU figure matched the study's NVML integration within 1% on every window. We expected that, because both read the same counter.
 
 The match checks the integration and the window alignment, but it does not check the sensor.
 
 ### If you use coding agents rather than host models
 
-[Agentic Footprint (`afoot`)](/blog/agentic-footprint-coding-agent-energy/) attributes energy per session. The study's next step is to use it inside the task sandbox, with the remote model priced from these measurements.
+[Agentic Footprint (`afoot`)](https://mlco2.github.io/agentic-footprint/) attributes energy per session. The study's next step is to use it inside the task sandbox, with the remote model priced from these measurements.
 
 ## Frequently asked questions
 
@@ -149,3 +154,8 @@ The study is still in progress. The next block runs Agentic Footprint inside the
 The first measured energy profiles are 1.34 J per output token for gpt-oss-120b and 4.54 J per output token for Qwen3.8-27B. They carry error bands of 30% and 20%, and they are not yet in a release.
 
 We set out to learn what one coding-agent task costs the GPU when you host the model yourself. To follow along, read the [harness footprint study draft](https://claude.ai/artifact/WEzjbUSNkWDtcZY7nvx284) and keep an eye on this blog. We will update this post once the author has reviewed the numbers. Thanks to Joel Niklaus for the [Hugging Face Harness Leaderboard](https://huggingface.co/spaces/joelniklaus/harness-leaderboard) and its open runner, which this pilot reuses.
+
+## Read next
+
+- Part 1: [measure the energy bill of your AI coding agent with afoot](/blog/agentic-footprint-coding-agent-energy/)
+- Part 2: [CodeCarbon desktop app: your CO2 footprint in the menu bar](/blog/codecarbon-desktop-app/)
