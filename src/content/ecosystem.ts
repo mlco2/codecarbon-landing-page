@@ -194,22 +194,6 @@ export const relatedTools: RelatedTool[] = [
     imageFit: "cover",
   },
   {
-    name: "Agentic Footprint",
-    description:
-      "Measure local energy and estimate remote inference impact for Claude Code, Codex, OpenCode and Pi sessions.",
-    href: "https://github.com/mlco2/agentic-footprint",
-    product: "codecarbon",
-    badge: "CLI",
-  },
-  {
-    name: "CodeCarbon desktop app",
-    description:
-      "Desktop app for tracking emissions on your machine, with an Agents tab for coding-agent sessions.",
-    href: "https://github.com/mlco2/codecarbon-gui",
-    product: "codecarbon",
-    badge: "Desktop",
-  },
-  {
     name: "EcoLogits Calculator",
     description:
       "Browser-based GenAI impact estimates — no install. Expert, company, and token-estimator modes.",
