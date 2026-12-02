@@ -6,7 +6,7 @@ tags: ["codecarbon", "ecologits"]
 ogImage: "../../assets/images/202612-harness-footprint-card.png"
 ---
 
-> **Draft.** The study behind this post is a draft that its author has not yet reviewed. It shows an approach for measuring the GPU energy of coding-agent tasks, not exact results: treat every number below as an indication from a small pilot, and expect it to change.
+> **Draft pilot.** The study behind this post is a pilot by Amine Saboni, and this post covers its first block. It shows an approach for measuring the GPU energy of coding-agent tasks, not exact results: treat every number below as an indication from a small pilot, and expect it to change.
 
 What does one coding-agent task cost the GPU when you host the model yourself? We ran a small pilot to find out, and this post shares what it found so far.
 
@@ -26,7 +26,7 @@ Joel Niklaus at Hugging Face runs the [Hugging Face Harness Leaderboard](https:/
 
 Its benchmarks are Terminal-Bench 2.1 and DeepSWE, run through Harbor. Terminal-Bench is a set of tasks an agent must complete in a terminal. The leaderboard reports token usage and time per trial. It does not report energy or CO₂.
 
-So the leaderboard tells you which harness solves the most tasks, but not what one task costs in energy when you host the model yourself. A [harness footprint study](https://claude.ai/artifact/WEzjbUSNkWDtcZY7nvx284) set out to measure that, and this post summarizes its first block.
+So the leaderboard tells you which harness solves the most tasks, but not what one task costs in energy when you host the model yourself. A [harness footprint study](https://claude.ai/artifact/WEzjbUSNkWDtcZY7nvx284) by Amine Saboni set out to measure that, and this post summarizes its first block.
 
 ## Pilot setup: one H100, two open models, four harnesses
 
@@ -55,7 +55,7 @@ Please read these before the results, because they limit what the numbers can te
 - The server was lightly loaded. Five agents on a GPU that can batch 64 is light work, and a busier shared server would batch more. Batching means the GPU handles many requests together, which makes each one cheaper.
 - The setup deviates from the leaderboard. The study used its own endpoint, Modal sandboxes and a patched chat template for Codex and Claude Code on Qwen.
 - Neither model is on the leaderboard, so these are not leaderboard entries.
-- The study is still a draft and has not been reviewed.
+- This is the first block of a pilot. Later blocks may change the numbers.
 
 ## What the pilot found
 
@@ -151,7 +151,7 @@ The study is still in progress. The next block runs Agentic Footprint inside the
 
 The first measured energy profiles, still indicative, are about 1.34 J per output token for gpt-oss-120b and 4.54 J per output token for Qwen3.8-27B. They carry error bands of 30% and 20%, and they are not yet in a release.
 
-We set out to learn what one coding-agent task costs the GPU when you host the model yourself. To follow along, read the [harness footprint study draft](https://claude.ai/artifact/WEzjbUSNkWDtcZY7nvx284) and keep an eye on this blog. We will update this post once the author has reviewed the numbers. Thanks to Joel Niklaus for the [Hugging Face Harness Leaderboard](https://huggingface.co/spaces/joelniklaus/harness-leaderboard) and its open runner, which this pilot reuses.
+We set out to learn what one coding-agent task costs the GPU when you host the model yourself. To follow along, read the [harness footprint study draft](https://claude.ai/artifact/WEzjbUSNkWDtcZY7nvx284) and keep an eye on this blog. We will update this post as the study measures more. Thanks to Amine Saboni for running the study, and to Joel Niklaus for the [Hugging Face Harness Leaderboard](https://huggingface.co/spaces/joelniklaus/harness-leaderboard) and its open runner, which this pilot reuses.
 
 ## Read next
 
