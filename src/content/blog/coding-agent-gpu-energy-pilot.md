@@ -10,9 +10,7 @@ ogImage: "../../assets/images/202612-harness-footprint-card.png"
 
 What does one coding-agent task cost the GPU when you host the model yourself? We ran a small pilot to find out, and this post shares what it found so far.
 
-In short: the harness footprint pilot is a draft study that measured the GPU energy per coding-agent task for four harnesses (the programs that run the agent) and two self-hosted open models on one H100 GPU, and compared it with [EcoLogits](https://ecologits.ai/latest/) and [CodeCarbon](https://github.com/mlco2/codecarbon). In this pilot, we measured the GPU energy of 40 coding-agent trials. The model set the scale: one attempted Terminal-Bench 2.1 task used 0.9 to 2.4 Wh of GPU energy on gpt-oss-120b, and 5.2 to 17.4 Wh on Qwen3.8-27B. On the same model, the harness changed energy by about 2.6 to 3.4 times. EcoLogits, an estimator built for API traffic, came out 7.5 to 27 times below the measured energy for this small, self-hosted setup.
-
-This post walks through the setup, the caveats, what the pilot found, and what it means for energy estimates of self-hosted agents.
+In short: the harness footprint pilot is a draft study that measured the GPU energy per coding-agent task for four harnesses (the programs that run the agent) and two self-hosted open models on one H100 GPU, and compared it with [EcoLogits](https://ecologits.ai/latest/) and [CodeCarbon](https://github.com/mlco2/codecarbon). In this pilot, we measured the GPU energy of 40 coding-agent trials. In this pilot the two models landed in different ranges: one attempted Terminal-Bench 2.1 task used 0.9 to 2.4 Wh of GPU energy on gpt-oss-120b, and 5.2 to 17.4 Wh on Qwen3.8-27B. On the same model, the harness changed energy by about 2.6 to 3.4 times. EcoLogits, an estimator built for API traffic, came out 7.5 to 27 times below the measured energy for this small, self-hosted setup.
 
 _Part 3 of 3 in our launch series._
 
@@ -71,21 +69,21 @@ The chart shows GPU energy per attempted task for each harness, on both models:
 
 In our runs, GPU energy per attempted task, measured with NVML on one H100, was 0.9 to 2.4 Wh on gpt-oss-120b, and 5.2 to 17.4 Wh on Qwen3.8-27B. "Per attempted task" means the GPU energy is divided over all attempts, failed ones included.
 
-The two models sit in clearly different ranges. On the same model and GPU, harnesses differed by about 2.6 to 3.4 times, so in this pilot the model sets the scale.
+The two models landed in different ranges. They also differ in size and setup (Qwen needed a patched chat template), so this is not a clean comparison of models. On the same model and GPU, harnesses differed by about 2.6 to 3.4 times.
 
 We made this chart from the study's data. The [chart script and data](https://github.com/mlco2/codecarbon-landing-page/tree/main/scripts/charts/202612-harness-footprint) are in the website repository. One caveat: each dot rests on five tasks, with no confidence intervals.
 
 ### The harness ranking flips
 
-Here, Claude Code is the most expensive harness on Qwen and the cheapest on gpt-oss.
+In this pilot, Claude Code is the most expensive harness on Qwen and the cheapest on gpt-oss.
 
-So the cheapest harness on one model can be the most expensive on the other. In this pilot, harness efficiency depends on how the model behaves inside the harness.
+So the cheapest harness on one model can be the most expensive on the other. Harness efficiency may depend on how the model behaves inside the harness. That is a hypothesis: the pilot did not test it.
 
 The caveat: Codex and Claude Code ran with a patched chat template on Qwen, and each task had one attempt where the leaderboard runs three.
 
 ### Idle GPU power is a cost in its own right
 
-In our measurements, the loaded idle floor of the H100 is about 120 W, and it accounts for 24 to 39% of active-window energy. The idle floor is the power the GPU draws with a model loaded but no work to do. The active window is the time the harness was running.
+In our measurements on one H100, the loaded idle floor is about 120 W, and it accounts for 24 to 39% of active-window energy. The idle floor is the power the GPU draws with a model loaded but no work to do. The active window is the time the harness was running.
 
 A large share of the energy goes to a GPU that is waiting, so idle draw is a cost in its own right.
 
@@ -95,13 +93,13 @@ The server was lightly loaded. A busier shared server would batch more requests,
 
 Across the runs, 88 to 98% of the tokens were input. Tokens are the small pieces of text a model reads (input) and writes (output).
 
-Power stays nearly flat while the server works, so energy tracks busy time more than token count. Harnesses that make the model write or think longer cost more.
+In this pilot, power stayed nearly flat while the server worked, so energy seemed to track busy time more than token count. Harnesses that kept the model busy longer used more energy.
 
 This is a GPU-only measurement. Host CPU, memory and network are left out.
 
 ### Carbon is modelled only
 
-Here, at Norway's grid mix (28.1 g/kWh), the modelled carbon comes to 0.03 to 0.07 g CO₂e per task on gpt-oss and 0.14 to 0.49 g on Qwen.
+At Norway's grid mix (28.1 g/kWh), the modelled carbon comes to 0.03 to 0.07 g CO₂e per task on gpt-oss and 0.14 to 0.49 g on Qwen.
 
 These numbers come from a grid factor, not from a measurement. Also, no PUE is applied and embodied emissions are not counted.
 
@@ -109,15 +107,15 @@ These numbers come from a grid factor, not from a measurement. Also, no PUE is a
 
 ### EcoLogits estimates against measured GPU energy
 
-EcoLogits is an open source tool that estimates the energy and emissions of calls to hosted AI models. In this pilot, EcoLogits came out 7.5 to 27 times below the measured GPU energy. The study gives three reasons:
+EcoLogits is an open source tool that estimates the energy and emissions of calls to hosted AI models. In this pilot, EcoLogits came out 7.5 to 27 times below the measured GPU energy. The study suggests three likely reasons, not yet tested one by one:
 
 1. Batching: EcoLogits assumes a well-batched provider, while this server ran five agents at once.
 2. Idle floor: EcoLogits has no term for the idle draw of a loaded GPU.
 3. Input tokens: most tokens were input, and a per-output-token model misses most of that prefill work. Prefill is the step where the model reads the input before it writes anything.
 
-EcoLogits is built for API traffic, and for that use this gap is not a flaw. A self-hosted, lightly loaded agent box is a different case, and it needs a measured factor or one made for that setting.
+EcoLogits is built for API traffic, and for that use this gap is not a flaw. A self-hosted, lightly loaded agent box is a different case, and it may need a measured factor or one made for that setting.
 
-We are also adding missing open models to the EcoLogits registry (see the `mlco2/ecologits-data` repository).
+We are also adding missing open models to the EcoLogits registry (the model registry behind EcoLogits).
 
 ### CodeCarbon GPU energy against NVML
 
@@ -137,11 +135,11 @@ In this pilot, one attempted Terminal-Bench 2.1 task used 0.9 to 2.4 Wh of GPU e
 
 ### Does the harness change the energy use?
 
-In this pilot, harnesses on the same model and GPU differed by about 2.6 to 3.4 times, and the ranking flipped between the two models. The model set the scale more than the harness did. These results come from a draft study with one attempt per task.
+In this pilot, harnesses on the same model and GPU differed by about 2.6 to 3.4 times, and the ranking flipped between the two models. The two models landed further apart than the harnesses did, though the models also differ in size and setup. These results come from a draft study with one attempt per task.
 
 ### Why are EcoLogits estimates lower than the measured energy?
 
-In this pilot, EcoLogits came out 7.5 to 27 times below the measured GPU energy. The draft study names three reasons: a lightly batched server, the idle draw of a loaded GPU, and the many input tokens. EcoLogits is built for API traffic, where this gap is not a flaw.
+In this pilot, EcoLogits came out 7.5 to 27 times below the measured GPU energy. The draft study suggests three likely reasons: a lightly batched server, the idle draw of a loaded GPU, and the many input tokens. EcoLogits is built for API traffic, where this gap is not a flaw.
 
 ### Does the pilot measure the full carbon footprint?
 
@@ -151,7 +149,7 @@ No. In this pilot only the GPU is measured: host CPU, memory, network and coolin
 
 The study is still in progress. The next block runs Agentic Footprint inside the task sandbox, so energy is attributed per session and per tool.
 
-The first measured energy profiles are 1.34 J per output token for gpt-oss-120b and 4.54 J per output token for Qwen3.8-27B. They carry error bands of 30% and 20%, and they are not yet in a release.
+The first measured energy profiles, still indicative, are about 1.34 J per output token for gpt-oss-120b and 4.54 J per output token for Qwen3.8-27B. They carry error bands of 30% and 20%, and they are not yet in a release.
 
 We set out to learn what one coding-agent task costs the GPU when you host the model yourself. To follow along, read the [harness footprint study draft](https://claude.ai/artifact/WEzjbUSNkWDtcZY7nvx284) and keep an eye on this blog. We will update this post once the author has reviewed the numbers. Thanks to Joel Niklaus for the [Hugging Face Harness Leaderboard](https://huggingface.co/spaces/joelniklaus/harness-leaderboard) and its open runner, which this pilot reuses.
 
