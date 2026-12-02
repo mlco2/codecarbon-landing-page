@@ -6,11 +6,11 @@ tags: ["codecarbon", "ecologits"]
 ogImage: "../../assets/images/202612-harness-footprint-card.png"
 ---
 
-> **Draft.** The study behind this post is a draft that its author has not yet reviewed. Every number below comes from that draft and may change.
+> **Draft.** The study behind this post is a draft that its author has not yet reviewed. It shows an approach for measuring the GPU energy of coding-agent tasks, not exact results: treat every number below as an indication from a small pilot, and expect it to change.
 
 What does one coding-agent task cost the GPU when you host the model yourself? We ran a small pilot to find out, and this post shares what it found so far.
 
-In short: the harness footprint pilot is a draft study that measured the GPU energy per coding-agent task for four harnesses (the programs that run the agent) and two self-hosted open models on one H100 GPU, and compared it with [EcoLogits](https://ecologits.ai/latest/) and [CodeCarbon](https://github.com/mlco2/codecarbon). In this pilot, we measured the GPU energy of 40 coding-agent trials. The model set the scale: one attempted Terminal-Bench 2.1 task used 0.9 to 2.4 Wh of GPU energy on gpt-oss-120b, and 5.2 to 17.4 Wh on Qwen3.8-27B. On the same model, the harness changed energy by 2.6 to 3.3 times. EcoLogits, an estimator built for API traffic, came out 7.5 to 27 times below the measured energy for this small, self-hosted setup.
+In short: the harness footprint pilot is a draft study that measured the GPU energy per coding-agent task for four harnesses (the programs that run the agent) and two self-hosted open models on one H100 GPU, and compared it with [EcoLogits](https://ecologits.ai/latest/) and [CodeCarbon](https://github.com/mlco2/codecarbon). In this pilot, we measured the GPU energy of 40 coding-agent trials. The model set the scale: one attempted Terminal-Bench 2.1 task used 0.9 to 2.4 Wh of GPU energy on gpt-oss-120b, and 5.2 to 17.4 Wh on Qwen3.8-27B. On the same model, the harness changed energy by about 2.6 to 3.4 times. EcoLogits, an estimator built for API traffic, came out 7.5 to 27 times below the measured energy for this small, self-hosted setup.
 
 This post walks through the setup, the caveats, what the pilot found, and what it means for energy estimates of self-hosted agents.
 
@@ -71,7 +71,7 @@ The chart shows GPU energy per attempted task for each harness, on both models:
 
 In our runs, GPU energy per attempted task, measured with NVML on one H100, was 0.9 to 2.4 Wh on gpt-oss-120b, and 5.2 to 17.4 Wh on Qwen3.8-27B. "Per attempted task" means the GPU energy is divided over all attempts, failed ones included.
 
-The two models sit in clearly different ranges. On the same model and GPU, harnesses differed by 2.6 to 3.3 times, so in this pilot the model sets the scale.
+The two models sit in clearly different ranges. On the same model and GPU, harnesses differed by about 2.6 to 3.4 times, so in this pilot the model sets the scale.
 
 We made this chart from the study's data. The [chart script and data](https://github.com/mlco2/codecarbon-landing-page/tree/main/scripts/charts/202612-harness-footprint) are in the website repository. One caveat: each dot rests on five tasks, with no confidence intervals.
 
@@ -137,7 +137,7 @@ In this pilot, one attempted Terminal-Bench 2.1 task used 0.9 to 2.4 Wh of GPU e
 
 ### Does the harness change the energy use?
 
-In this pilot, harnesses on the same model and GPU differed by 2.6 to 3.3 times, and the ranking flipped between the two models. The model set the scale more than the harness did. These results come from a draft study with one attempt per task.
+In this pilot, harnesses on the same model and GPU differed by about 2.6 to 3.4 times, and the ranking flipped between the two models. The model set the scale more than the harness did. These results come from a draft study with one attempt per task.
 
 ### Why are EcoLogits estimates lower than the measured energy?
 
