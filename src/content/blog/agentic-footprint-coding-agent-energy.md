@@ -32,13 +32,13 @@ It is beta software, so interfaces, schemas and results may change between relea
 
 > **Try it**
 >
-> 1. Install [uv](https://docs.astral.sh/uv/getting-started/installation/), then run the `afoot` installer from the latest release, as the [Agentic Footprint install guide](https://mlco2.github.io/agentic-footprint/get-started/installation/) shows.
+> 1. Install [uv](https://docs.astral.sh/uv/getting-started/installation/), then paste the [install command below](#how-to-install-and-run-afoot) into your terminal.
 > 2. Run `afoot setup` to start the receiver and configure the agents you have.
 > 3. Work with your agent as usual, then run `afoot report` to see your per-session results.
 
 ## What afoot measures in a coding-agent session
 
-`afoot` builds on two open source projects. CodeCarbon measures the electricity your computer uses, as the [CodeCarbon documentation](https://docs.codecarbon.io/) explains. EcoLogits estimates the energy and emissions of a call to a hosted AI model.
+`afoot` builds on two open-source projects. CodeCarbon measures the electricity your computer uses, as the [CodeCarbon documentation](https://docs.codecarbon.io/) explains. EcoLogits estimates the energy and emissions of a call to a hosted AI model.
 
 ### Local energy on your machine
 
@@ -79,7 +79,22 @@ You do not have to wire these up by hand: `afoot setup` detects which of these a
 
 ## How to install and run afoot
 
-`afoot` runs on macOS, Linux (x86-64) and Windows 11 (x86-64). Download a signed binary from the [afoot releases on GitHub](https://github.com/mlco2/agentic-footprint/releases), or build from a checkout. The [Agentic Footprint install guide](https://mlco2.github.io/agentic-footprint/get-started/installation/) covers both.
+`afoot` runs on macOS, Linux (x86-64) and Windows 11 (x86-64). On macOS or Linux, install [uv](https://docs.astral.sh/uv/getting-started/installation/) first, then paste this into your terminal. It picks the binary for your machine from the [latest afoot release](https://github.com/mlco2/agentic-footprint/releases/latest), checks it against the release's SHA-256 checksum, and runs the installer:
+
+```sh
+case "$(uname -sm)" in
+  "Darwin arm64")  TARGET=aarch64-apple-darwin ;;
+  "Darwin x86_64") TARGET=x86_64-apple-darwin ;;
+  *)               TARGET=x86_64-unknown-linux-gnu ;;
+esac
+BASE=https://github.com/mlco2/agentic-footprint/releases/latest/download
+SHA=$(curl -LsSf "$BASE/SHA256SUMS" | awk -v f="afoot-$TARGET" '$2 == f {print $1}')
+curl -LsSf https://raw.githubusercontent.com/mlco2/agentic-footprint/main/install.sh | \
+  AFOOT_BINARY_URL="$BASE/afoot-$TARGET" AFOOT_BINARY_SHA256="$SHA" \
+  sh -s -- --yes
+```
+
+On Windows, or to build from source, follow the [Agentic Footprint install guide](https://mlco2.github.io/agentic-footprint/get-started/installation/).
 
 The installer sets up the managed CodeCarbon and EcoLogits runtime. By default it also starts a background receiver, a small process that collects the data your agents send. It also configures the agents it detects, such as the Claude Code settings and the Codex config. Pass `--no-setup` if you only want the binary.
 
@@ -124,7 +139,7 @@ Here is what `afoot summary --period 7d` prints, trimmed. The data comes from a 
 }
 ```
 
-Notice that each remote value has a `min` and a `max`. That is the range from EcoLogits, kept apart from anything measured.
+The token total also counts cached tokens, which this trimmed output leaves out. Notice that each remote value has a `min` and a `max`. That is the range from EcoLogits, kept apart from anything measured.
 
 To watch sessions and events live, open the debug console with `afoot console`. Its timeline shows the local energy samples for one session:
 
