@@ -9,7 +9,7 @@ ogImage: "../../assets/images/202612-codecarbon-gui-card.png"
 
 CodeCarbon is a Python package, and we wanted its numbers to reach people who never open a terminal.
 
-You click the CodeCarbon icon in your menu bar, start a measurement, and watch the numbers move: power in watts, energy in watt-hours and emissions in grams of CO₂e. Your computer uses electricity, and making that electricity releases CO₂. Now you can see how much with one click, without writing any code.
+You click the CodeCarbon icon in your menu bar, start a measurement, and watch the numbers move: power in watts, energy in watt-hours and emissions in grams of CO₂e. Your computer uses electricity, and making that electricity releases CO₂.
 
 The [CodeCarbon desktop app](https://github.com/mlco2/codecarbon-gui) is a free, open-source tray and menu-bar app for macOS, Windows and Linux that lets you track your computer's energy use and CO₂ emissions with one click. It uses [CodeCarbon](https://github.com/mlco2/codecarbon), our open source Python package that estimates the energy use and carbon emissions of a computer. You do not need a terminal or Python to use it.
 
@@ -21,14 +21,12 @@ _Part 2 of 3 in our launch series._
 
 _Our 23-second launch video, with captions. Music generated with Stable Audio 2.5 by Stability AI._
 
-Here is what you get:
-
 - **One-click measurement:** you start and stop a measurement from the tray icon.
 - **Live numbers and a history:** you see power, energy and emissions while a session runs, and totals over time after.
 - **Your data on your machine:** every session goes to a local file, and uploading to the online dashboard is optional.
-- **Coding agents too:** an Agents tab shows the tokens and estimated impact of four AI coding agents.
+- **Coding agents too:** an Agents tab shows the tokens and estimated impact of Claude Code, Codex, OpenCode and Pi.
 
-It is a public beta, and the current version is 0.1.9. The installers are not signed yet, so your system will warn you once on first launch. This post shows you how to install the app, what you see in it, and what we plan next.
+It is a public beta, and the current version is 0.1.9. The installers are not signed yet, so your system will warn you once on first launch.
 
 > **Try it**
 >
@@ -52,15 +50,15 @@ The installers are not signed by Apple or Microsoft yet. We have no Apple notari
 
 ### Install on macOS
 
-1. Download the `.dmg` for Apple silicon or for Intel.
+1. Download the `.dmg` for Apple silicon or for Intel. Not sure which you have? Open the Apple menu → **About This Mac**: "Chip: Apple M…" means Apple silicon.
 2. Drag **CodeCarbon** into **Applications** and open it.
-3. When macOS refuses to open it, go to **System Settings → Privacy & Security** and click **Open Anyway**. On macOS 14 and older, right-click the app and choose **Open**.
+3. When macOS refuses to open it, go to **System Settings → Privacy & Security**, scroll down and click **Open Anyway**. The button appears only after that first attempt to open the app. On macOS 14 and older, right-click the app and choose **Open**.
 4. Look for the CodeCarbon icon in the menu bar. The app has no Dock icon.
 
 ### Install on Linux
 
-1. Download the `.AppImage`, `.deb` or `.rpm` file.
-2. Install it with your package manager, or make the AppImage executable and run it.
+1. Download the `.AppImage`, `.deb` or `.rpm` file. All Linux builds are for x86-64.
+2. Install it with your package manager, for example `sudo apt install ./CodeCarbon_0.1.9_amd64.deb`, or make the AppImage executable with `chmod +x` and run it.
 3. Open CodeCarbon from your application menu. On GNOME, install the AppIndicator extension to see the tray icon.
 
 ## What you see in the app
@@ -69,13 +67,9 @@ The installers are not signed by Apple or Microsoft yet. We have no Apple notari
 
 While a measurement runs, you see power in watts, energy in watt-hours and emissions in grams of CO₂e. CO₂e means CO₂ equivalent, a way to count all greenhouse gases in one unit. When you stop, you get a summary of the session.
 
-This lets you link a task you just did to the energy it used, while it is still fresh.
-
 ### Your emissions history
 
 The History tab shows totals for today, this week and all time, a 30-day chart, everyday equivalents such as car kilometres and phone charges, and a list of past sessions.
-
-The History tab adds things up for you, and the equivalents turn grams of CO₂e into something easier to picture.
 
 ![The CodeCarbon desktop app History tab, with totals for today, this week and all time, a 30-day chart and everyday equivalents such as kilometres by car and phone charges.](../../assets/images/202612-codecarbon-gui-history.png)
 
@@ -100,8 +94,6 @@ The Agents tab is for AI coding agents, the assistants that write and run code f
 The numbers come from [Agentic Footprint (`afoot`)](/blog/agentic-footprint-coding-agent-energy/), a separate command-line tool with its own [Agentic Footprint documentation](https://mlco2.github.io/agentic-footprint/). The tab keeps measured and modelled values apart. Tokens are reported by the agents. Impacts are modelled for the model provider's servers, and they appear as a range, together with the number of calls that were estimated.
 
 If `afoot` is missing, the tab offers an **Install afoot** button. The app checks the download against a pinned SHA-256 hash before it installs it. A hash is a fingerprint of the file, so a changed file will not match.
-
-This puts agent impact in the same window as your machine's own numbers.
 
 ## How the CodeCarbon desktop app works
 
@@ -135,7 +127,7 @@ Only if you switch it on. Every session is written to a local `emissions.csv` fi
 
 ## Tell us what you think
 
-The CodeCarbon icon in your menu bar is one click away from your first measurement. The code is MIT licensed. It is a beta, so we would love to hear what breaks for you. Open an issue in the [CodeCarbon desktop app issue tracker](https://github.com/mlco2/codecarbon-gui/issues).
+The code is MIT licensed. It is a beta, so tell us what breaks: open an issue in the [CodeCarbon desktop app issue tracker](https://github.com/mlco2/codecarbon-gui/issues).
 
 ## Read next
 
